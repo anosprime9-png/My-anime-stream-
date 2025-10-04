@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Video Hosting</title>
+  <style>
+    body {
+      background-color: #0e0e0e;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      color: #00e0ff;
+      text-shadow: 0 0 8px #00e0ff;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+    }
+    video {
+      width: 95%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 224, 255, 0.4);
+      margin-top: 15px;
+    }
+    .note {
+      font-size: 14px;
+      color: #aaa;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎥 Mini Hosting Player</h1>
+
+  <input id="urlInput" type="text" placeholder="🔗 Paste your direct video link here..." />
+  <video id="player" controls poster="">
+    <source src="" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <div class="note">Paste any direct .mp4 or .m3u8 link above ⬆️</div>
+
+  <script>
+    const input = document.getElementById('urlInput');
+    const player = document.getElementById('player');
+    const source = player.querySelector('source');
+
+    input.addEventListener('change', () => {
+      const url = input.value.trim();
+      if (url) {
+        source.src = url;
+        player.load();
+        player.play();
+      } else {
+        alert("Please enter a valid video link!");
+      }
+    });
+  </script>
+</body>
+</html>
